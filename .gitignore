@@ -20,3 +20,9 @@ client/dist/
 .DS_Store
 Thumbs.db
 .vscode/
+
+atlas-credentials.env
+# Local Firebase Admin service-account key (never commit)
+server/config/firebase-service-account.json
+server/config/*service-account*.json
+server/config/*firebase-adminsdk*.json
