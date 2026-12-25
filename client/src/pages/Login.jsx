@@ -1,9 +1,7 @@
 ﻿
-import React, { useState } from "react";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
-import { signInWithPopup } from "firebase/auth";
-import { auth, googleProvider } from "../firebase";
 
 import {
   ArrowRight,
@@ -110,20 +108,6 @@ function Login() {
           "Authentication token was not received"
         );
       }
-
-      const handleGoogleLogin = async () => {
-  try {
-    const result = await signInWithPopup(auth, googleProvider);
-
-    console.log("Firebase Google sign-in succeeded:", result.user.email);
-
-    // Next step: verify Firebase ID token with Express
-    // and obtain the SkillSwap JWT.
-  } catch (error) {
-    console.error("Google sign-in failed:", error.code, error.message);
-    alert(`Google sign-in failed: ${error.code || error.message}`);
-  }
-};
 
       // Temporary development session.
       // Do not use browser storage as the final
