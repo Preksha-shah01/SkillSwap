@@ -88,14 +88,6 @@ function ExchangeRequests() {
     }
   }
 
-  const visibleRequests = requests.filter((request) =>
-    tab === "incoming"
-      ? request.receiver?._id &&
-        request.requester?._id
-      : request.receiver?._id &&
-        request.requester?._id
-  );
-
   // Requests are already restricted to the logged-in user
   // by the backend. Determine direction from the current tab
   // using a dedicated API query instead.

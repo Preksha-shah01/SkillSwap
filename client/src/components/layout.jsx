@@ -16,7 +16,14 @@ function SkillSwapLayout({ children }) {
 
   const [user, setUser] = useState(null);
   const [profileOpen, setProfileOpen] = useState(false);
+  const [profileLocation, setProfileLocation] = useState(location.key);
   const profileRef = useRef(null);
+
+  // Reset transient menu state when the navigation entry changes.
+  if (profileLocation !== location.key) {
+    setProfileLocation(location.key);
+    setProfileOpen(false);
+  }
 
   // ----------------------------------
   // LOAD LOGGED-IN STUDENT
@@ -122,11 +129,6 @@ function SkillSwapLayout({ children }) {
       );
     };
   }, []);
-
-  // Close dropdown when navigating.
-  useEffect(() => {
-    setProfileOpen(false);
-  }, [location.pathname]);
 
   // ----------------------------------
   // DYNAMIC STUDENT DETAILS
