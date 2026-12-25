@@ -1,89 +1,90 @@
 # SkillSwap
 
-### A Collaborative Skill Exchange and Knowledge Sharing Platform
+**Learn together. Share knowledge. Grow together.**
 
-SkillSwap is a full-stack web application designed to help students connect, exchange skills, collaborate with peers, and share educational resources.
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+![React](https://img.shields.io/badge/Frontend-React-61DAFB?logo=react&logoColor=black)
+![Node.js](https://img.shields.io/badge/Backend-Node.js-339933?logo=nodedotjs&logoColor=white)
+![MongoDB](https://img.shields.io/badge/Database-MongoDB-47A248?logo=mongodb&logoColor=white)
+![Status](https://img.shields.io/badge/Status-Early%20development-orange)
 
-Built using the **MERN stack**, SkillSwap combines skill discovery, exchange requests, user profiles, and a Knowledge Hub in one platform.
+SkillSwap is a university-centric, open-source web application for peer-to-peer learning, skill exchange, and academic resource sharing. It brings student profiles, skill discovery, exchange requests, and a Knowledge Hub together in one MERN-stack platform.
 
-> **Project Status:** Integrated and functionally tested on the `develop` branch.
+## Why SkillSwap?
 
----
+University students have complementary academic, technical, and creative skills, but finding peers who can teach a particular skill or share relevant learning material is not always straightforward. SkillSwap explores a collaborative alternative: students can discover each other's skills, request an exchange, and share educational resources in a single space.
 
-## Features
+For example, a student who knows web development might connect with someone learning frontend development who can share their knowledge of machine learning.
 
-### 1. User Authentication
-- User registration and login
-- Email/password authentication
-- Google authentication using Firebase
-- JWT-based authentication for protected backend operations
-- Protected application routes
+## Project status and branches
 
-### 2. Student Dashboard
-- Centralized student workspace
-- Navigation to platform features
-- Access to profile, skills, exchanges, and educational resources
+This is an early-stage collaborative academic project, not a production service. The integrated implementation is available on the [`develop` branch](https://github.com/Preksha-shah01/SkillSwap/tree/develop). Use `develop` for current development and open feature pull requests against that branch. Changes intended for `main` should be reviewed and tested first.
 
-### 3. Profile and Skills
-- Student profile management
-- Skill information management
-- Support for skill discovery and exchange workflows
+No public hosted demo, production release, or adoption statistics are claimed here.
 
-### 4. Skill Exchange
-- Explore skills shared by other students
-- Create skill exchange requests
-- Manage incoming and outgoing requests
-- Access the Swap Workspace
+## Current application features
 
-### 5. Knowledge Hub
-- Browse student-shared educational resources
-- Search resources by relevant keywords
-- Filter resources by category
-- Upload PDF, Word, and PowerPoint documents
-- View resource details
-- Download uploaded resources
-- Open externally linked educational resources
-- Paginated resource listings
+| Module | Functionality |
+| --- | --- |
+| Authentication | Register, sign in with email/password or Google, and access authenticated functionality through JWT-based backend authentication. |
+| Student dashboard | Navigate between the main application modules from a central workspace. |
+| Profile and skills | Manage student profile and skill information. |
+| Skill Exchange | Browse skills, create exchange requests, and manage incoming and outgoing requests. |
+| Swap Workspace | Access and manage skill exchange activities. |
+| Knowledge Hub | Browse, search, filter, and paginate shared academic resources; view resource details and download uploaded files or open external resource links. |
+| Resource upload | Upload supported documents with server-side validation and a 10 MiB size limit. |
 
-Supported resource categories include Notes, PPTs, Assignments, PYQs, and Project Reports.
+Supported Knowledge Hub categories include Notes, PPTs, Assignments, PYQs (previous year questions), and Project Reports. Supported upload formats are PDF, DOC, DOCX, PPT, and PPTX.
 
-### 6. File Upload and Validation
-- Authenticated resource uploads
-- Maximum upload size of 10 MB
-- Supported formats: PDF, DOC, DOCX, PPT, PPTX
-- Server-side file validation
-- Resource metadata stored in MongoDB
+## Architecture
 
----
+```mermaid
+flowchart TD
+    User[Student] --> Client[React and Vite client]
+    Client --> API[Express REST API]
+    Client --> Firebase[Firebase Google sign-in]
+    Firebase --> API
+    API --> Auth[JWT and Firebase Admin authentication]
+    API --> Skills[Skills and exchanges]
+    API --> Hub[Knowledge Hub]
+    Auth --> DB[(MongoDB)]
+    Skills --> DB
+    Hub --> DB
+    Hub --> Files[Local uploaded files]
+```
 
-## Technology Stack
+Frontend and backend responsibilities are separated. MongoDB stores application records and resource metadata; the current local upload workflow stores uploaded files on the server filesystem. Firebase supports Google sign-in, while the application issues JWTs for authenticated backend workflows.
+
+## Technology stack
 
 | Layer | Technologies |
-|---|---|
-| Frontend | React, Vite, JavaScript, CSS |
+| --- | --- |
+| Frontend | React, Vite, JavaScript, CSS, React Router, Axios |
 | Backend | Node.js, Express.js |
-| Database | MongoDB Atlas, Mongoose |
-| Authentication | JWT, Firebase Authentication |
-| File Upload | Multer |
-| Routing | React Router |
-| Version Control | Git, GitHub |
+| Database | MongoDB, Mongoose |
+| Authentication | JSON Web Tokens, Firebase Authentication, Firebase Admin SDK, bcryptjs |
+| File uploads | Multer, file-type |
+| Development tooling | npm, Git, GitHub, ESLint, Nodemon |
 
----
-
-## Project Structure
+## Repository structure
 
 ```text
 SkillSwap/
-├── client/
+├── client/                  # React and Vite application
 │   ├── public/
 │   ├── src/
+│   │   ├── assets/
 │   │   ├── components/
 │   │   ├── pages/
-│   │   └── App.jsx
+│   │   ├── styles/
+│   │   ├── App.jsx           # Client routes
+│   │   ├── api.js            # API requests
+│   │   ├── firebase.js       # Firebase client configuration
+│   │   ├── skillApi.js       # Skill exchange API integration
+│   │   └── main.jsx
 │   ├── package.json
-│   └── ...
-│
-├── server/
+│   └── vite.config.js
+├── server/                  # Express backend
 │   ├── config/
 │   ├── controllers/
 │   ├── middleware/
@@ -91,191 +92,151 @@ SkillSwap/
 │   ├── routes/
 │   ├── uploads/
 │   ├── utils/
-│   ├── app.js
-│   ├── server.js
+│   ├── .env.example
+│   ├── app.js                # Express application and routes
+│   ├── server.js             # Database connection and server startup
 │   └── package.json
-│
+├── CONTRIBUTING.md
+├── SECURITY.md
+├── LICENSE
 └── README.md
 ```
 
----
-
-## Prerequisites
-
-Install or configure the following before running the application:
-
-- Node.js and npm
-- Git
-- MongoDB Atlas database
-- Firebase project with Google authentication configured
-- Visual Studio Code or another code editor
-
-## Installation and Local Setup
-
-## Installation and Local Setup
+## Getting started
 
 ### Prerequisites
 
-- Node.js and npm compatible with Vite 8
 - Git
-- MongoDB Atlas database
-- Firebase project with Google authentication configured
+- Node.js 24 LTS or another version compatible with the locked dependencies
+- npm
+- MongoDB Atlas or a MongoDB instance you are authorized to use
+- A Firebase project with Google authentication enabled and its own web app and service account configuration
 
-### 1. Clone the Repository
+### 1. Clone the integrated development branch
 
 ```bash
-git clone <YOUR_REPOSITORY_URL>
-cd SkillSwap
+ git clone --branch develop https://github.com/Preksha-shah01/SkillSwap.git
+ cd SkillSwap
 ```
 
-### 2. Configure the Backend
+### 2. Install backend dependencies
+
+From the repository root:
 
 ```bash
 cd server
-npm install
+npm ci
 ```
 
-Copy `.env.example` to `.env` and configure the following variables:
+Copy the provided environment template to `server/.env`:
 
-| Variable | Description |
-|---|---|
-| `PORT` | Backend server port, typically 5000 |
-| `MONGO_URI` | MongoDB connection string |
-| `JWT_SECRET` | Secure JWT signing secret |
-| `JWT_EXPIRES_IN` | Authentication token expiration |
-| `FIREBASE_SERVICE_ACCOUNT_PATH` | Local path to Firebase Admin credentials |
+```bash
+# macOS / Linux
+cp .env.example .env
+```
 
-The Firebase service-account JSON must be obtained securely from the Firebase project administrator and must never be committed to GitHub.
+```powershell
+# Windows PowerShell
+Copy-Item .env.example .env
+```
 
-### 3. Start the Backend
+Set your own values in `.env`:
+
+```dotenv
+PORT=5000
+MONGO_URI=your_mongodb_connection_string
+JWT_SECRET=your_long_random_signing_secret
+JWT_EXPIRES_IN=7d
+FIREBASE_SERVICE_ACCOUNT_PATH=./config/firebase-service-account.json
+```
+
+| Variable | Purpose |
+| --- | --- |
+| `PORT` | Local API server port (default 5000). |
+| `MONGO_URI` | Connection string for your MongoDB database. |
+| `JWT_SECRET` | Secret for signing application JWTs. Use a long, randomly generated value. |
+| `JWT_EXPIRES_IN` | Token expiry duration. |
+| `FIREBASE_SERVICE_ACCOUNT_PATH` | Local path to a Firebase Admin service-account JSON file, relative to the server working directory for the example above. |
+
+Obtain the service account securely from your Firebase project administrator. Do not use the project author's credentials or commit your `.env`, private key, or credential JSON.
+
+### 3. Start the backend
+
+In the `server` directory:
 
 ```bash
 npm run dev
 ```
 
-Alternatively:
+For a normal non-watch run, use `npm start`.
 
-```bash
-npm start
-```
+The default local API address is `http://localhost:5000`. Open [the health endpoint](http://localhost:5000/api/health) to verify that the API responds. A working MongoDB connection is required for startup.
 
-The backend health-check endpoint is:
+### 4. Configure and start the frontend
 
-`http://localhost:5000/api/health`
-
-### 4. Configure and Start the Frontend
-
-Open another terminal:
+Open another terminal at the repository root:
 
 ```bash
 cd client
-npm install
-npm run dev
+npm ci
 ```
 
-Open the local address displayed by Vite, typically `http://localhost:5173`.
+Configure `client/src/firebase.js` with the web configuration for your own Firebase project. Enable Google authentication and configure allowed domains in that project. The frontend web configuration must refer to the same Firebase project as the backend service account.
 
-Configure the Firebase frontend settings according to the application's existing Firebase configuration.
-
-### 5. Verify the Application
-
-Log in and check the Dashboard, Profile Skills, Skill Exchange, Swap Workspace, Knowledge Hub, file upload, and resource download.
-
-### 6. Production Build and Lint
-
-```bash
-cd client
-npm run build
-npm run lint
-```
-
-### Security Notes
-
-Never commit `.env` files, JWT secrets, database credentials, Firebase service-account private keys, or uploaded student documents.
-
-### Prerequisites
-
-- Node.js and npm (use a version compatible with Vite 8)
-- Git
-- MongoDB Atlas account
-- Firebase project configured for Google authentication
-
-### 1. Clone the Repository
-
-```bash
-git clone <YOUR_REPOSITORY_URL>
-cd SkillSwap
-```
-
-### 2. Install and Configure the Backend
-
-```bash
-cd server
-npm install
-```
-
-Create a `.env` file inside `server/` with the environment variables required by the application.
-
-For example, configure the MongoDB connection string, JWT secret, Firebase Admin credentials path, and server port.
-
-**Important:** Confirm the exact variable names in the backend source code. Never commit credentials or private keys.
-
-### 3. Start the Backend
-
-For development:
+The existing client API helpers target `http://localhost:5000/api`. If the backend is run on another port or host, adjust the API base addresses in `client/src/api.js` and `client/src/skillApi.js` accordingly.
 
 ```bash
 npm run dev
 ```
 
-For normal execution:
+Open the URL printed by Vite (typically `http://localhost:5173`).
 
-```bash
-npm start
-```
+## Application routes
 
-The backend uses Express, MongoDB, JWT authentication, Firebase Admin SDK, and Multer for file uploads.
+| Route | Purpose |
+| --- | --- |
+| `/` | Landing page |
+| `/register` | Register an account |
+| `/login` | Sign in |
+| `/dashboard` | Student dashboard |
+| `/profile-skills` | Manage profile and skills |
+| `/skill-exchange` | Discover and exchange skills |
+| `/swap-workspace` | Manage exchange activity |
+| `/knowledge-hub` | Find academic resources |
+| `/upload` | Upload a resource |
+| `/note/:id` | Resource details |
 
-During local development, the backend runs at:
+## REST API reference
 
-`http://localhost:5000`
+All routes below are relative to the local API host. Protected endpoints expect an application JWT using `Authorization: Bearer <token>`.
 
-Health-check endpoint:
+| Method | Endpoint | Purpose |
+| --- | --- | --- |
+| GET | `/api/health` | API health check |
+| POST | `/api/auth/register` | Register an account |
+| POST | `/api/auth/login` | Email/password login |
+| POST | `/api/auth/google` | Google sign-in integration |
+| GET | `/api/auth/me` | Retrieve authenticated user |
+| GET | `/api/skills` | List skills |
+| POST | `/api/skills` | Create a skill |
+| PATCH | `/api/skills/:id` | Update a skill |
+| PATCH | `/api/skills/:id/deactivate` | Deactivate a skill |
+| GET | `/api/exchanges` | List exchange requests |
+| POST | `/api/exchanges` | Create an exchange request |
+| PATCH | `/api/exchanges/:id/accept` | Accept an exchange |
+| PATCH | `/api/exchanges/:id/reject` | Reject an exchange |
+| PATCH | `/api/exchanges/:id/cancel` | Cancel an exchange |
+| GET | `/api/resources` | List and search resources |
+| GET | `/api/resources/:id` | Retrieve resource details |
+| GET | `/api/resources/:id/download` | Download a resource file |
+| POST | `/api/resources/upload` | Upload a resource file |
+| POST | `/api/resources` | Create a URL-based resource |
+| PATCH | `/api/resources/:id` | Update a resource |
+| DELETE | `/api/resources/:id` | Delete a resource |
 
-`http://localhost:5000/api/health`
+Resource modifications and exchange operations require authentication and appropriate permissions. See the Express route files for request payloads and implementation details.
 
-### 4. Install the Frontend
-
-Open a second terminal from the project root:
-
-```bash
-cd client
-npm install
-```
-
-### 5. Start the Frontend
-
-```bash
-npm run dev
-```
-
-Open the local address displayed by Vite, typically:
-
-`http://localhost:5173`
-
-### 6. Verify the Application
-
-Log in and test the following modules:
-
-- Dashboard
-- Profile Skills
-- Skill Exchange
-- Swap Workspace
-- Knowledge Hub
-- Upload Notes
-- Resource Details and Download
-
-### 7. Build and Lint
+## Testing and development checks
 
 From the `client` directory:
 
@@ -284,92 +245,43 @@ npm run build
 npm run lint
 ```
 
-The build command generates production frontend assets in `client/dist/`. The lint command checks the frontend source for configured ESLint issues.
+The build writes output to `client/dist/`. It verifies frontend compilation, not production readiness or security.
 
-### Security
+Before proposing a release, manually verify:
 
-Never commit `.env` files, Firebase service-account credentials, MongoDB connection strings, JWT secrets, or uploaded student documents.
+- [ ] Account registration, email/password sign-in, and Google sign-in
+- [ ] Protected navigation and sign-out
+- [ ] Profile and skill management
+- [ ] Skill discovery and exchange request lifecycle
+- [ ] Knowledge Hub search, category filtering, and resource details
+- [ ] Valid upload, rejected unsupported/oversized upload, and download
+- [ ] Authorization when editing or deleting another user's resources
+- [ ] Responsive layouts and keyboard accessibility
+- [ ] Frontend build and lint on a clean checkout
 
-## Knowledge Hub API
+Testing against a real Firebase project and database is the responsibility of contributors using their own authorized test environment. Repeatable automated tests and CI are planned, not completed.
 
-| Method | Endpoint | Purpose |
-|---|---|---|
-| GET | `/api/resources` | List and search resources |
-| GET | `/api/resources/:id` | Get resource details |
-| GET | `/api/resources/:id/download` | Download uploaded file |
-| POST | `/api/resources/upload` | Upload a resource file |
-| POST | `/api/resources` | Create a URL-based resource |
-| PATCH | `/api/resources/:id` | Update a resource |
-| DELETE | `/api/resources/:id` | Delete a resource |
+## Roadmap
 
-Creating, updating, deleting, and uploading resources require appropriate authentication and authorization.
+Potential enhancements include:
 
----
+- [ ] Automated unit, integration, and end-to-end tests
+- [ ] Continuous integration and deployment checks
+- [ ] Improved accessibility and responsive layouts
+- [ ] Better skill discovery and matching
+- [ ] Notifications for exchange requests
+- [ ] Resource ratings and reviews
+- [ ] AI-assisted skill and learning recommendations
+- [ ] Cloud file storage and safer deployment configuration
 
-## Testing
+These are proposed enhancements, not commitments or existing features.
 
-The following functional workflows have been tested:
+## Contributing
 
-- Email/password login
-- Google login
-- Dashboard navigation
-- Profile Skills
-- Skill Exchange
-- Swap Workspace
-- Knowledge Hub resource listing
-- Resource upload
-- Resource details and download
+Bug reports, documentation improvements, and focused pull requests are welcome. Please review [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request. Use the [GitHub Issues tracker](https://github.com/Preksha-shah01/SkillSwap/issues) for non-sensitive bugs and feature suggestions, and the [security guidance](SECURITY.md) for potential vulnerabilities.
 
-The frontend production build has also completed successfully.
-
-To run a production build:
-
-```bash
-cd client
-npm run build
-```
-
-This verifies frontend compilation. It does not by itself constitute a full production security audit.
-
----
-
-## Security Considerations
-
-- Protect private backend operations with authentication.
-- Validate uploaded files on the server.
-- Enforce upload size restrictions.
-- Keep credentials and secrets out of version control.
-- Restrict resource modifications to authorized users.
-- Avoid committing actual uploaded documents.
-- Review security and deployment configuration before making the application publicly accessible.
-
----
-
-## Future Enhancements
-
-Potential future improvements include:
-
-- AI-assisted skill recommendations
-- Personalized learning recommendations
-- Skill matching improvements
-- Resource ratings and reviews
-- Coin or reward system
-- Notifications
-- Cloud-based file storage
-- Automated tests and deployment pipelines
-
-These are proposed enhancements and should not be treated as completed features unless implemented.
-
----
-
-## Project Team
-
-Developed as a collaborative academic project by a team of four students.
-
-Team member names and individual contributions can be added here.
-
----
+SkillSwap was developed as a collaborative academic project by four students. Repository owner: [Preksha Shah](https://github.com/Preksha-shah01). Refer to the repository commit history for verified contributions.
 
 ## License
 
-License information has not yet been specified. Add a license only after the project team agrees on the intended terms.
+The repository is distributed under the [MIT License](LICENSE).
