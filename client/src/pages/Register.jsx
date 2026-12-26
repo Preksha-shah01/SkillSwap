@@ -335,16 +335,12 @@ export default function Register() {
       <section className="form-panel">
         <div className="form-wrap">
 
-          <p className="tagline">
-            Connect. Learn. Share.
-          </p>
+          <Link className="backHome" to="/">← SkillSwap home</Link>
 
-          <h1>Create Account</h1>
+          <h1>Create your account</h1>
 
           <p className="subtitle">
-            Your campus community is full of people
-            worth learning from.
-          </p>
+            Use your GSFC University email to join SkillSwap.</p>
 
           <form onSubmit={onSubmit} noValidate>
 
