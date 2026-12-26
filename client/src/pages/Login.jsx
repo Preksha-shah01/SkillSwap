@@ -1,6 +1,6 @@
 ﻿
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 
 import {
@@ -149,7 +149,7 @@ function Login() {
         <section className="brandPanel">
           <div className="brandPanelInner">
 
-            <div className="brand">
+            <div className="loginWordmark">
               <div className="brandLogo">
                 <SlidersHorizontal size={25} />
               </div>
@@ -168,10 +168,7 @@ function Login() {
               </h1>
 
               <p>
-                Turn what you know into what you
-                want to learn—one student connection
-                at a time.
-              </p>
+                Share what you know and learn something new from a classmate.</p>
             </div>
 
             <SwapGraphic />
@@ -191,16 +188,12 @@ function Login() {
           <div className="loginContent">
 
             <div className="intro">
-              <div className="purpleText">
-                Connect. Learn. Share.
-              </div>
+              <Link className="backHome" to="/">← SkillSwap home</Link>
 
-              <h2>Welcome to SkillSwap</h2>
+              <h2>Welcome back</h2>
 
               <p>
-                Your campus community is full of
-                people worth learning from.
-              </p>
+                Log in with your college email to continue.</p>
             </div>
 
             {/* LOGIN FORM */}
@@ -330,32 +323,14 @@ function Login() {
               <span></span>
             </div>
 
-            {/* GOOGLE LOGIN */}
-            <button
-  className="googleButton"
-  type="button"
-  onClick={() => navigate("/register")}
->
-  <span className="googleG">G</span>
-  Continue with Google
-          </button>
-
-            {/* SIGNUP */}
+            <Link className="googleButton" to="/register">Google sign-in is on the sign-up page →</Link>
             <div className="signup">
               Don't have an account?{" "}
               <button onClick={() => navigate("/register")}
                 type="button"
-                
-                title="Registration page integration is coming soon"
               >
                 Sign up
               </button>
-            </div>
-
-            {/* DEMO NOTE */}
-            <div className="demo">
-              Use your registered SkillSwap
-              student credentials to log in.
             </div>
 
           </div>

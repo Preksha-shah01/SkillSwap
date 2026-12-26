@@ -22,6 +22,25 @@ This is an early-stage collaborative academic project, not a production service.
 
 No public hosted demo, production release, or adoption statistics are claimed here.
 
+## Interface preview
+
+These screenshots show the public pages in a local preview. The student, exchange and hour counts on the landing page are illustrative. They do not represent measured usage.
+
+![SkillSwap landing page with links to sign in and create an account](landing.png)
+
+<details>
+<summary>View registration and login forms</summary>
+
+### Create an account
+
+![Student registration with college email, department and semester fields](registration.png)
+
+### Sign in
+
+![Login form with college email, password and Google sign-in options](login.png)
+
+</details>
+
 ## Current application features
 
 | Module | Functionality |
